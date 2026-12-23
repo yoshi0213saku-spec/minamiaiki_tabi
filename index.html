@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>南相木村 ゆっくり旅ごよみ</title>
+<meta name="description" content="滝と湖の散歩道、畑の味、渓流の岩魚、湯けむりと星空。南相木村をめぐる1泊2日の観光コミック（音声付き）">
+<meta property="og:title" content="南相木村 ゆっくり旅ごよみ">
+<meta property="og:description" content="滝と湖の散歩道、畑の味、渓流の岩魚、湯けむりと星空。南相木村をめぐる1泊2日の観光コミック（音声付き）">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yoshi0213saku-spec.github.io/minamiaiki_tabi/">
+<meta property="og:image" content="https://yoshi0213saku-spec.github.io/minamiaiki_tabi/images/p1-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#3e8a5c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{height:100dvh}
+body{margin:0;background:#141212;color:#eee;font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+button{font:inherit;min-height:44px;border-radius:10px;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#stage{display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;touch-action:pan-y}
+#book{margin:auto}
+#book.rtl{transform:scaleX(-1)}
+.pg{background:#fff;overflow:hidden}
+.pg img{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#book.rtl .pg img{transform:scaleX(-1)}
+
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#1f1c1b}
+.bar button{background:#2e2a28;color:#eee;padding:0 16px;min-width:52px}
+.bar .arr{font-size:22px;background:var(--acc);color:#fff}
+#play{background:#f4f2ee;color:#1d1b1a;font-weight:700}
+#cont[aria-pressed=false]{opacity:.55}
+.bar a.shelf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#2e2a28;color:#eee;text-decoration:none;font-size:15px}
+#start a.quiet{display:inline-flex;align-items:center;color:#ccc;font-size:15px}
+#count{min-width:6em;text-align:center;font-variant-numeric:tabular-nums}
+#ttl{flex-basis:100%;text-align:center;font-size:13px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+#start{position:fixed;inset:0;z-index:20;background:rgba(14,12,12,.93);display:grid;place-items:center;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left));overflow:auto}
+#start .in{display:grid;gap:18px;justify-items:center;text-align:center;max-width:420px}
+#start img{width:min(240px,60vw);aspect-ratio:1344/1512;object-fit:cover;border-radius:4px 10px 10px 4px;box-shadow:inset -6px 0 8px -4px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.6)}
+#start h1{margin:0;font-size:clamp(26px,6.5vw,36px);line-height:1.2;font-weight:900}
+#start p{margin:0;color:#bbb;font-size:15px}
+#start .ser{color:#e2b765;font-weight:700;letter-spacing:.2em}
+#start .go{background:var(--acc);color:#fff;font-size:19px;font-weight:700;padding:0 28px;min-height:56px}
+#start .quiet{background:transparent;color:#ccc;text-decoration:underline;min-height:40px}
+#start[hidden]{display:none}
+#stage{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+
+/* スマホを横にしたとき：操作ボタンを右側に縦に並べ、本をできるだけ大きく見せる */
+@media (orientation:landscape) and (max-height:560px){
+  body{grid-template-rows:none;grid-template-columns:minmax(0,1fr) auto}
+  .bar{flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:6px;padding:6px max(8px,env(safe-area-inset-right)) 6px 8px}
+  .bar button{min-height:40px;padding:0 10px;font-size:14px;width:100%}
+  .bar .arr{font-size:18px}
+  .bar a.shelf{min-height:40px;width:100%;font-size:14px;padding:0 10px}
+  #ttl{display:none}
+  #count{min-width:0;font-size:14px}
+  #start .in{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto auto auto;max-width:680px;text-align:left;justify-items:start;column-gap:24px;row-gap:12px;align-items:center}
+  #start img{grid-row:1/6;width:auto;height:min(78vh,300px)}
+  #start h1{font-size:clamp(22px,4.5vw,30px)}
+}
+
+/* 読み終えたとき：ほかの話へ進むパネル */
+#eps{position:fixed;inset:0;z-index:30;background:rgba(14,12,12,.9);display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto}
+#eps[hidden]{display:none}
+#eps .in{display:grid;gap:14px;width:min(420px,100%);text-align:center}
+#eps .end{margin:0;color:#e2b765;font-weight:700;letter-spacing:.15em;font-size:15px}
+#eps h2{margin:0;font-size:22px;font-weight:900}
+#eps a,#eps button{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;border-radius:10px;text-decoration:none;font:inherit;cursor:pointer;border:0}
+#eps .next{background:var(--acc);color:#fff;font-size:18px;font-weight:700;min-height:58px;padding:6px 14px;line-height:1.3}
+#eps .list{display:grid;gap:8px}
+#eps .list a{background:#2e2a28;color:#eee;justify-content:flex-start;padding:0 14px;font-size:16px}
+#eps .list a small{color:#aaa;font-size:13px;min-width:3.5em;text-align:left}
+#eps .list a[aria-current]{background:#3d3835;outline:2px solid #e2b765;outline-offset:-2px}
+#eps .list a[aria-current]::after{content:"いま読んだ話";margin-left:auto;font-size:12px;color:#e2b765}
+#eps .sub{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#eps .sub a,#eps .sub button{background:transparent;color:#ccc;border:1px solid #555;font-size:15px}
+#eps p.next.soon{background:transparent;color:#cfc6bb;font-size:15px;font-weight:400;min-height:0;margin:0;display:block}
+#eps .soonep{display:flex;align-items:center;gap:.5em;min-height:48px;border-radius:10px;background:#2e2a28;color:#eee;padding:0 14px;font-size:16px;opacity:.45}
+#eps .soonep small{color:#aaa;font-size:13px;min-width:3.5em;text-align:left}
+#eps .soonep::after{content:"準備中";margin-left:auto;font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <div class="in">
+    <img src="images/p1-1.jpg" alt="表紙">
+    <p class="ser">南相木村　観光コミック</p>
+    <h1>南相木村<br>ゆっくり旅ごよみ</h1>
+    <p>作　中島義健</p>
+    <p>音声に合わせて、ページが自動でめくれます。</p>
+    <button class="go" id="go">▶ 聞きながら読む</button>
+    <button class="quiet" id="read">音声なしで読む</button>
+    <a class="quiet" href="https://yoshi0213saku-spec.github.io/komic_hondana/">‹ 本棚にもどす</a>
+  </div>
+</div>
+
+
+<div id="eps" hidden role="dialog" aria-modal="true" aria-labelledby="epsh">
+  <div class="in">
+    <p class="end">おわり</p>
+    <h2 id="epsh">また、この谷へ</h2>
+    <a class="next" href="https://yoshi0213saku-spec.github.io/minamiaiki_kanko_map_ver2/">南相木村 観光マップを見る</a>
+    <div class="sub"><button id="again">もう一度はじめから</button><a href="https://yoshi0213saku-spec.github.io/komic_hondana/">本棚にもどす</a></div>
+  </div>
+</div>
+<div id="stage"></div>
+<div class="bar">
+  <div id="ttl">南相木村　ゆっくり旅ごよみ</div>
+  <a class="shelf" href="https://yoshi0213saku-spec.github.io/komic_hondana/" aria-label="本棚にもどす">‹ 本棚</a>
+  <button class="arr" id="prev" aria-label="左のページへ">◀</button>
+  <span id="count"></span>
+  <button class="arr" id="next" aria-label="右のページへ">▶</button>
+  <button id="play">▶ 音声</button>
+  <button id="cont" aria-pressed="true">連続 入</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+// ── 本の中身：ページの絵と音声 ──
+// 各ページは横長の見開きを左右に分けた2枚（-1が右半分＝先に読む、-2が左半分）
+// 縦持ち（1ページずつ）では、真ん中をまたぐ文字が切れないよう、少し重ねて切った絵（-1w・-2w）を使う
+// 見開き6枚。p1＝表紙と旅の始まり、p2＝パチャママ、p3＝渓流釣り、p4＝滝見の湯とたまる家、p5＝村の歩み、p6＝ダムと別れ
+// 音声は page1.mp3〜page6.mp3（見開き1枚に1本）
+const PAGES=6, RATIO=1344/1512, RATIO_W=1667/1512;
+const seq=[],seqW=[],seqPg=[],audio={};
+for(let i=1;i<=PAGES;i++){seq.push(`images/p${i}-1.jpg`,`images/p${i}-2.jpg`);seqW.push(`images/p${i}-1w.jpg`,`images/p${i}-2w.jpg`);seqPg.push(i,i);audio[i]=`audio/page${i}.mp3`}
+
+// 縦持ち（1ページずつ表示）のとき、音声のどこまで進んだら右半分→左半分へめくるか（0.5＝半分）
+// 音声を聞いて合わないページは、数字を変えて調整してください
+const HALF={1:.35,2:.5,3:.5,4:.45,5:.4,6:.5};
+
+const $=s=>document.querySelector(s);
+const rtl=true; // 右開き
+let pf=null,idx=0;
+
+function build(){
+  if(pf){try{pf.destroy()}catch(e){}pf=null}
+  const st=$('#stage');st.innerHTML='<div id="book"></div>';
+  const W=st.clientWidth-16,H=st.clientHeight-16;
+  const two=W/H>RATIO*1.3,r=two?RATIO:RATIO_W;
+  const pw=Math.floor(two?Math.min(W/2,H*r):Math.min(W,H*r)),ph=Math.floor(pw/r);
+  const bk=$('#book');bk.style.width=(two?pw*2:pw)+'px';bk.classList.toggle('rtl',rtl);
+  pf=new St.PageFlip(bk,{width:pw,height:ph,size:'fixed',showCover:false,usePortrait:true,startPage:idx,maxShadowOpacity:.3,mobileScrollSupport:false,flippingTime:650,useMouseEvents:false});
+  pf.loadFromHTML((two?seq:seqW).map(u=>{const d=document.createElement('div');d.className='pg';d.innerHTML=`<img src="${u}" alt="">`;return d}));
+  pf.on('flip',e=>{idx=e.data;count();onFlip()});
+  count();
+}
+function count(){$('#count').textContent=`${Math.ceil((idx+1)/2)} / ${PAGES}`}
+
+// 読み進む＝fwd、戻る＝back（縦持ちで戻るときは、めくる動きなしで戻す）
+function atEnd(){return !pf||pf.getCurrentPageIndex()>=pf.getPageCount()-(pf.getOrientation()==='portrait'?1:2)}
+function showEps(){au.pause();setPlay(false);auto=false;clearTimeout(at);$('#eps').hidden=false;$('#eps .next').focus()}
+function fwd(){if(!pf)return;if(atEnd()){showEps();return}pf.flipNext('bottom')}
+function back(){if(!pf)return;if(pf.getOrientation()==='portrait'){pf.turnToPrevPage();idx=pf.getCurrentPageIndex();count();onFlip()}else pf.flipPrev('bottom')}
+const goLeft=()=>rtl?fwd():back(),goRight=()=>rtl?back():fwd();
+
+// ── 音声 ──
+const au=new Audio();au.preload='auto';
+let playing=false,playingPg=null,auto=false,cont=true,at=0,midDone=false;
+// 音声を前もって全部読み込んでおき、ページが変わったらすぐ流れるようにする
+const ready={};
+for(const p in audio)fetch(audio[p]).then(r=>r.ok?r.blob():null).then(b=>{if(b)ready[p]=URL.createObjectURL(b)}).catch(()=>{});
+function setPlay(v){playing=v;$('#play').textContent=v?'❚❚ 一時停止':'▶ 音声'}
+function playFor(){
+  const p=seqPg[idx];
+  if(!audio[p]){au.pause();playingPg=null;return}
+  if(p!==playingPg){au.src=ready[p]||audio[p];playingPg=p;midDone=false}
+  au.play().catch(()=>setPlay(false));
+}
+function onFlip(){
+  if(auto&&playingPg!=null&&seqPg[idx]===playingPg){fwd();return}
+  clearTimeout(at);auto=false;if(playing)playFor();
+}
+au.addEventListener('ended',()=>{
+  if(!cont){setPlay(false);return}
+  clearTimeout(at);auto=true;fwd();
+  at=setTimeout(()=>{if(auto){auto=false;setPlay(false)}},2500);
+});
+// 縦持ちのときは、音声の途中で右半分から左半分へ1枚だけめくる
+au.addEventListener('timeupdate',()=>{
+  if(!playing||!cont||midDone||!pf||pf.getOrientation()!=='portrait')return;
+  const p=playingPg;if(p==null||seqPg[idx]!==p||idx%2!==0||!au.duration)return;
+  if(au.currentTime>au.duration*(HALF[p]||.5)){midDone=true;fwd()}
+});
+au.addEventListener('error',()=>{$('#ttl').textContent=`音声（page${playingPg}.mp3）が見つかりません`;setPlay(false)});
+
+// ── 操作 ──
+$('#go').addEventListener('click',()=>{$('#start').hidden=true;setPlay(true);playFor()});
+$('#read').addEventListener('click',()=>{$('#start').hidden=true});
+$('#play').addEventListener('click',()=>{if(playing){au.pause();setPlay(false)}else{setPlay(true);playFor()}});
+$('#cont').addEventListener('click',()=>{cont=!cont;$('#cont').textContent=cont?'連続 入':'連続 切';$('#cont').setAttribute('aria-pressed',cont)});
+$('#again').addEventListener('click',()=>{$('#eps').hidden=true;playingPg=null;idx=0;build()});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#eps').hidden=true});
+$('#eps').addEventListener('click',e=>{if(e.target.id==='eps')$('#eps').hidden=true});
+$('#prev').addEventListener('click',goLeft);
+$('#next').addEventListener('click',goRight);
+let tx=0,ty=0;
+$('#stage').addEventListener('pointerdown',e=>{tx=e.clientX;ty=e.clientY});
+$('#stage').addEventListener('pointerup',e=>{if(!pf)return;const dx=e.clientX-tx,dy=e.clientY-ty;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dx>0?goLeft():goRight();return}
+  if(Math.hypot(dx,dy)>8)return;const b=$('#book').getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom)return;
+  e.clientX<b.left+b.width/2?goLeft():goRight()});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')goLeft();else if(e.key==='ArrowRight')goRight()});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,250)});
+build();
+}
+</script>
+</body>
+</html>
